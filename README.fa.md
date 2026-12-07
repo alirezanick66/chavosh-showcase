@@ -8,6 +8,14 @@
 
 [English](README.md) · [فارسی](README.fa.md)
 
+[![Python 3.13+](https://img.shields.io/badge/Python-3.13+-0f766e?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Pure%20ASGI-0f766e?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Qdrant](https://img.shields.io/badge/Qdrant-Hybrid%20Search%20%2B%20RRF-115e59?style=flat-square)](https://qdrant.tech/)
+[![Tests](https://img.shields.io/badge/Tests-257%20Passing-059669?style=flat-square)](#نتایج-واقعی-تست-پایداری-و-ارزیابی)
+[![Coverage](https://img.shields.io/badge/Coverage-85%25-059669?style=flat-square)](#نتایج-واقعی-تست-پایداری-و-ارزیابی)
+[![Load Test](https://img.shields.io/badge/Load%20Test-280%20Req%20%7C%200%25%20Errors-0284c7?style=flat-square)](#نتایج-واقعی-تست-پایداری-و-ارزیابی)
+[![Evaluation](https://img.shields.io/badge/Eval%20Accuracy-96.2%25-7c3aed?style=flat-square)](#نتایج-واقعی-تست-پایداری-و-ارزیابی)
+
 ### [▶ مشاهده دموی ویدیویی محصول](https://drive.google.com/file/d/1APuAmQokNREq_II0zU1Azf5mV0I0N0Vb/view?usp=drivesdk)
 
 </div>
@@ -34,37 +42,41 @@
 
 ## معماری سطح بالای سیستم
 
+</div>
+
 ```mermaid
 flowchart TD
-    U[کاربر / فروشگاه] -->|کوئری / استریم SSE| GW
+    U["کاربر / فروشگاه"] -->|"کوئری / استریم SSE"| GW
 
-    subgraph GW [لایه دروازه — میان‌افزارهای Pure-ASGI]
-        MW[RequestID → CORS → احراز هویت و لایسنس → ریت‌لیمیت اتمی]
+    subgraph GW ["لایه دروازه — میان‌افزارهای Pure-ASGI"]
+        MW["RequestID → CORS → احراز هویت و لایسنس → ریت‌لیمیت اتمی"]
     end
 
     GW --> SE
 
-    subgraph SVC [سرویس‌های کاربردی]
-        SE[SearchService — پایپ‌لاین اصلی جستجو]
-        CS[CatalogSyncService — همگام‌سازی اتمی قیمت و موجودی]
-        AN[AnalyticsService و احراز هویت داشبورد B2B]
-        QL[QueryLogService — صف ناهمزمان لاگ]
+    subgraph SVC ["سرویس‌های کاربردی"]
+        SE["SearchService — پایپ‌لاین اصلی جستجو"]
+        CS["CatalogSyncService — همگام‌سازی اتمی قیمت و موجودی"]
+        AN["AnalyticsService و احراز هویت داشبورد B2B"]
+        QL["QueryLogService — صف ناهمزمان لاگ"]
     end
 
-    SE --> OR[LLMOrchestrator — استخراج + Fast-Path + کش]
-    SE --> QR[QdrantHybridRetriever — جستجوی ترکیبی + Smart Fallback]
-    SE --> SL[ProductSelector و ComparisonBuilder — قطعی]
-    SE -.->|غیرمسدودکننده| QL
+    SE --> OR["LLMOrchestrator — استخراج + Fast-Path + کش"]
+    SE --> QR["QdrantHybridRetriever — جستجوی ترکیبی + Smart Fallback"]
+    SE --> SL["ProductSelector و ComparisonBuilder — قطعی"]
+    SE -.->|"غیرمسدودکننده"| QL
 
-    OR --> LT[LiteLLM + Instructor — فالبک چندپرووایدری]
-    OR --> RD[(Redis — ۶ نام‌فضای ایزوله)]
-    QR --> E5[مدل محلی E5 — ONNX INT8]
-    QR --> QD[(پایگاه داده برداری Qdrant)]
-    SE -->|تصویر و لینک ≤۲ ردیف| PG[(PostgreSQL + Async SQLAlchemy)]
+    OR --> LT["LiteLLM + Instructor — فالبک چندپرووایدری"]
+    OR --> RD[("Redis — ۶ نام‌فضای ایزوله")]
+    QR --> E5["مدل محلی E5 — ONNX INT8"]
+    QR --> QD[("پایگاه داده برداری Qdrant")]
+    SE -->|"تصویر و لینک ≤۲ ردیف"| PG[("PostgreSQL + Async SQLAlchemy")]
     QL --> PG
     CS --> PG
-    CS -->|آپدیت Payload بدون بازایندکس| QD
+    CS -->|"آپدیت Payload بدون بازایندکس"| QD
 ```
+
+<div dir="rtl">
 
 ---
 
@@ -98,6 +110,18 @@ flowchart TD
 | **دقت استخراج فیلترها** | **۹۸.۱٪ (51/52)** | برند، قیمت، مشخصات، مرتب‌سازی و تشخیص ابهام/تضاد |
 | **انطباق محصولات پیشنهادی** | **۱۰۰٪ (52/52)** | موجودی فعال (`is_available=True`) و رعایت قیود سخت |
 | **زمان بازیابی Qdrant (`p50` / `p95`)** | **30 ms / 169 ms** | جستجوی ترکیبی + فیلتر متادیتا |
+
+---
+
+## پشته فناوری (Tech Stack)
+
+| لایه | فناوری‌ها |
+| --- | --- |
+| **بک‌اند و استریم** | Python 3.13, FastAPI, Uvicorn, Pure-ASGI, SSE, AsyncIO |
+| **هوش مصنوعی و جستجو** | Qdrant (Hybrid Dense + Sparse + RRF), ONNX Runtime (INT8 E5), LiteLLM, Instructor, Pydantic |
+| **دیتابیس و کش** | PostgreSQL 16, SQLAlchemy (Async), AsyncPG, Alembic, Redis 7 |
+| **ویجت و فرانت‌اند** | Vanilla JS (`Shadow DOM` + `ReadableStream SSE`), HTML5/CSS3 |
+| **کیفیت، امنیت و زیرساخت** | Pytest, Ruff, BasedPyright, PyJWT, Docker & Docker Compose, GitHub Actions, uv, Loguru |
 
 ---
 

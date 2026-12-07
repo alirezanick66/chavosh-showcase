@@ -42,34 +42,34 @@
 
 ```mermaid
 flowchart TD
-    U[Shopper / Storefront] -->|Query / SSE Stream| GW
+    U["Shopper / Storefront"] -->|"Query / SSE Stream"| GW
 
-    subgraph GW [API Gateway — Pure-ASGI Middleware Stack]
-        MW[RequestID → CORS → Multi-Layer Auth & License → Atomic Rate Limiter]
+    subgraph GW ["API Gateway — Pure-ASGI Middleware Stack"]
+        MW["RequestID → CORS → Multi-Layer Auth & License → Atomic Rate Limiter"]
     end
 
     GW --> SE
 
-    subgraph SVC [Application Services]
-        SE[SearchService — Protocol-Agnostic Pipeline]
-        CS[CatalogSyncService — Atomic Price/Stock Push]
-        AN[AnalyticsService & B2B Dashboard Auth]
-        QL[QueryLogService — Bounded Async Queue]
+    subgraph SVC ["Application Services"]
+        SE["SearchService — Protocol-Agnostic Pipeline"]
+        CS["CatalogSyncService — Atomic Price/Stock Push"]
+        AN["AnalyticsService & B2B Dashboard Auth"]
+        QL["QueryLogService — Bounded Async Queue"]
     end
 
-    SE --> OR[LLMOrchestrator — Extract Only + Fast-Path + Cache]
-    SE --> QR[QdrantHybridRetriever — Dense + Sparse + RRF + Smart Fallback]
-    SE --> SL[ProductSelector & ComparisonBuilder — Deterministic]
-    SE -.->|Non-blocking| QL
+    SE --> OR["LLMOrchestrator — Extract Only + Fast-Path + Cache"]
+    SE --> QR["QdrantHybridRetriever — Dense + Sparse + RRF + Smart Fallback"]
+    SE --> SL["ProductSelector & ComparisonBuilder — Deterministic"]
+    SE -.->|"Non-blocking"| QL
 
-    OR --> LT[LiteLLM + Instructor — Multi-Provider Fallback]
-    OR --> RD[(Redis — 6 Isolated Namespaces)]
-    QR --> E5[Local E5 Embedding — ONNX INT8]
-    QR --> QD[(Qdrant Vector DB)]
-    SE -->|Media/Links ≤2 rows| PG[(PostgreSQL + Async SQLAlchemy)]
+    OR --> LT["LiteLLM + Instructor — Multi-Provider Fallback"]
+    OR --> RD[("Redis — 6 Isolated Namespaces")]
+    QR --> E5["Local E5 Embedding — ONNX INT8"]
+    QR --> QD[("Qdrant Vector DB")]
+    SE -->|"Media/Links ≤2 rows"| PG[("PostgreSQL + Async SQLAlchemy")]
     QL --> PG
     CS --> PG
-    CS -->|Payload-only batch update| QD
+    CS -->|"Payload-only batch update"| QD
 ```
 
 > Full layered breakdown, request lifecycle, and security model: [**`docs/ARCHITECTURE.md`**](docs/ARCHITECTURE.md)
