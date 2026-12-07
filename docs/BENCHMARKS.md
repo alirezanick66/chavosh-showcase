@@ -1,3 +1,5 @@
+[English](BENCHMARKS.md) · [فارسی](fa/BENCHMARKS.md) · [Back to README](../README.md)
+
 # Verified Engineering Benchmarks & QA Report
 
 All benchmarks below were executed against live local containers (`PostgreSQL 16`, `Redis 7`, `Qdrant Hybrid gRPC`, `ONNX INT8 CPU`) as part of Phase 4 verification.

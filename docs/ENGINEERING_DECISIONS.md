@@ -1,3 +1,5 @@
+[English](ENGINEERING_DECISIONS.md) · [فارسی](fa/ENGINEERING_DECISIONS.md) · [Back to README](../README.md)
+
 # Key Engineering Decisions (Sanitized ADR Highlights)
 
 This document summarizes six real architectural trade-offs documented in Chavosh's internal Architecture Decision Records (`ADR-001` through `ADR-006`).

@@ -1,3 +1,5 @@
+[English](ARCHITECTURE.md) · [فارسی](fa/ARCHITECTURE.md) · [Back to README](../README.md)
+
 # Chavosh — System Architecture Overview
 
 > Sanitized high-level technical overview of the Chavosh B2B AI Shopping Assistant platform. Proprietary prompts, domain rules, and commercial internals are intentionally omitted.

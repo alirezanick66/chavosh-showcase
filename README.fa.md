@@ -101,10 +101,10 @@ flowchart TD
 
 ---
 
-## مستندات تکمیلی (انگلیسی)
-* [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — جزئیات لایه‌های معماری، جریان درخواست و مدل امنیتی
-* [`docs/ENGINEERING_DECISIONS.md`](docs/ENGINEERING_DECISIONS.md) — تصمیمات کلیدی معماری (ADR) و گزینه‌های ردشده
-* [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) — گزارش کامل تست بار، ارزیابی طلایی و کیفیت کد
+## مستندات تکمیلی (فارسی و انگلیسی)
+* **معماری سیستم:** [نسخه فارسی](docs/fa/ARCHITECTURE.md) · [English](docs/ARCHITECTURE.md)
+* **تصمیمات کلیدی مهندسی (ADR):** [نسخه فارسی](docs/fa/ENGINEERING_DECISIONS.md) · [English](docs/ENGINEERING_DECISIONS.md)
+* **گزارش بنچمارک‌ها، تست بار و ارزیابی:** [نسخه فارسی](docs/fa/BENCHMARKS.md) · [English](docs/BENCHMARKS.md)
 
 ---
 
